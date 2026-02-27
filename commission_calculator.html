@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Commission Calculator</title>
+<style>
+
+body{
+font-family:Arial;
+background:#f4f6f8;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.container{
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+width:400px;
+}
+
+h2{
+text-align:center;
+margin-bottom:20px;
+}
+
+input{
+width:100%;
+padding:10px;
+margin-bottom:15px;
+border-radius:5px;
+border:1px solid #ccc;
+}
+
+.readonly{
+background:#eee;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Commission Calculator</h2>
+
+<label>Income</label>
+<input type="number" id="income" oninput="calculate()">
+
+<label>Estimated Commission %</label>
+<input type="text" id="commissionRate" class="readonly" readonly>
+
+<label>Estimated Salary</label>
+<input type="text" id="estimatedSalary" class="readonly" readonly>
+
+<label>Tax %</label>
+<input type="number" id="taxPercent" oninput="calculate()">
+
+<label>W/TAX</label>
+<input type="text" id="withTax" class="readonly" readonly>
+
+<label>Estimated GP (Net of Tax)</label>
+<input type="text" id="netGP" class="readonly" readonly>
+
+</div>
+
+<script>
+
+function peso(num){
+return "₱ " + num.toLocaleString('en-PH',{
+minimumFractionDigits:2,
+maximumFractionDigits:2
+});
+}
+
+function calculate(){
+
+let income = parseFloat(document.getElementById("income").value);
+let taxPercent = parseFloat(document.getElementById("taxPercent").value);
+
+if(isNaN(income)) return;
+
+let commissionRate;
+
+if(income <= 5000){
+commissionRate = 0.23;
+}
+else if(income <= 20000){
+commissionRate = 0.1138;
+}
+else if(income <= 40000){
+commissionRate = 0.069;
+}
+else if(income <= 100000){
+commissionRate = 0.055;
+}
+else{
+commissionRate = 0.0463;
+}
+
+let estimatedSalary = income * commissionRate;
+
+let taxAmount = 0;
+
+if(!isNaN(taxPercent)){
+taxAmount = estimatedSalary * (taxPercent/100);
+}
+
+let netGP = estimatedSalary - taxAmount;
+
+document.getElementById("commissionRate").value =
+(commissionRate*100).toFixed(2) + "%";
+
+document.getElementById("estimatedSalary").value =
+peso(estimatedSalary);
+
+document.getElementById("withTax").value =
+peso(taxAmount);
+
+document.getElementById("netGP").value =
+peso(netGP);
+
+}
+
+</script>
+
+</body>
+</html>
